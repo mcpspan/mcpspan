@@ -3,9 +3,9 @@ module github.com/mcpspan/mcpspan/conformance/adapters/go-mcpgo
 go 1.25.5
 
 require (
-	github.com/mark3labs/mcp-go v1.6.0
-	github.com/mcpspan/mcpspan/packages/mcpspan-go v0.8.2
-	github.com/mcpspan/mcpspan/packages/mcpspan-go/mcpgo v0.8.2
+	github.com/mark3labs/mcp-go v1.8.0
+	github.com/mcpspan/mcpspan/packages/mcpspan-go v0.8.3
+	github.com/mcpspan/mcpspan/packages/mcpspan-go/mcpgo v0.8.3
 )
 
 require (

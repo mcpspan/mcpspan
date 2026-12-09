@@ -4,8 +4,8 @@ go 1.25.5
 
 require (
 	github.com/mark3labs/mcp-go/v2 v2.0.0
-	github.com/mcpspan/mcpspan/packages/mcpspan-go v0.8.2
-	github.com/mcpspan/mcpspan/packages/mcpspan-go/mcpgo2 v0.8.2
+	github.com/mcpspan/mcpspan/packages/mcpspan-go v0.8.3
+	github.com/mcpspan/mcpspan/packages/mcpspan-go/mcpgo2 v0.8.3
 )
 
 require (

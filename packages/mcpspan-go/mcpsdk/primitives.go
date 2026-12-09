@@ -3,9 +3,11 @@ package mcpsdk
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"reflect"
 	"regexp"
 
+	"github.com/modelcontextprotocol/go-sdk/jsonrpc"
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 	"github.com/yosida95/uritemplate/v3"
 
@@ -24,9 +26,11 @@ import (
 // prompt by its name. The templates are matched with the library the SDK
 // matches them with itself.
 //
-// The SDK does not check a prompt's required arguments; its handler gets
-// what was sent and decides. So there is no refusal of arguments to record
-// on this SDK, and a handler's error is the prompt's exception.
+// From 1.9.0 the SDK refuses a prompt get that lacks an argument the prompt
+// requires, with invalid params, before its handler runs; that is refused
+// arguments. Before 1.9.0, and with MCPGODEBUG=disablepromptargsvalidation=1,
+// the handler gets what was sent and decides, and its error is the prompt's
+// exception.
 
 // maxListPages bounds how far a list is followed, so a server with a vast
 // catalogue costs a read a bounded amount of lookup.
@@ -56,14 +60,14 @@ func measurePrimitive(ctx context.Context, server *mcp.Server, next mcp.MethodHa
 		}
 		result, err := next(ctx, method, req)
 		read, _ := result.(*mcp.ReadResourceResult)
-		settlePrimitive(call, exists, core.SourceUnknownResource, err, read != nil && read.InputRequests != nil, read)
+		settlePrimitive(call, exists, false, core.SourceUnknownResource, err, read != nil && read.InputRequests != nil, read)
 		return result, err
 
 	case *mcp.GetPromptRequest:
 		if r.Params == nil {
 			return next(ctx, method, req)
 		}
-		exists := hasPrompt(ctx, next, r)
+		exists, lacking := findPrompt(ctx, next, r)
 		var arguments json.RawMessage
 		if len(r.Params.Arguments) > 0 {
 			arguments, _ = json.Marshal(r.Params.Arguments)
@@ -74,7 +78,8 @@ func measurePrimitive(ctx context.Context, server *mcp.Server, next mcp.MethodHa
 		}
 		result, err := next(ctx, method, req)
 		got, _ := result.(*mcp.GetPromptResult)
-		settlePrimitive(call, exists, core.SourceUnknownPrompt, err, got != nil && got.InputRequests != nil, got)
+		refused := lacking && isInvalidParams(err)
+		settlePrimitive(call, exists, refused, core.SourceUnknownPrompt, err, got != nil && got.InputRequests != nil, got)
 		return result, err
 	}
 
@@ -100,12 +105,14 @@ func beginPrimitive(server *mcp.Server, req mcp.Request, kind, name string, argu
 	return call, true
 }
 
-func settlePrimitive(call core.Call, exists bool, unknown string, err error, interim bool, response any) {
+func settlePrimitive(call core.Call, exists, refused bool, unknown string, err error, interim bool, response any) {
 	defer func() { _ = recover() }()
 
 	switch {
 	case err != nil && !exists:
 		core.Record(call, core.Outcome{ErrorSource: unknown})
+	case refused:
+		core.Record(call, core.Outcome{ErrorSource: core.SourceArguments})
 	case err != nil:
 		errorType, message := core.DescribeError(err)
 		core.Record(call, core.Outcome{ErrorSource: core.SourceException, ErrorType: errorType, ErrorMessage: message})
@@ -197,10 +204,12 @@ func listTemplates(ctx context.Context, next mcp.MethodHandler, session *mcp.Ser
 	return found
 }
 
-func hasPrompt(ctx context.Context, next mcp.MethodHandler, r *mcp.GetPromptRequest) (exists bool) {
+// findPrompt is whether the server has the prompt asked for, and whether the
+// request lacks an argument that prompt requires.
+func findPrompt(ctx context.Context, next mcp.MethodHandler, r *mcp.GetPromptRequest) (exists, lacking bool) {
 	defer func() {
 		if recover() != nil {
-			exists = false
+			exists, lacking = false, false
 		}
 	}()
 
@@ -212,19 +221,31 @@ func hasPrompt(ctx context.Context, next mcp.MethodHandler, r *mcp.GetPromptRequ
 		})
 		list, ok := result.(*mcp.ListPromptsResult)
 		if err != nil || !ok {
-			return false
+			return false, false
 		}
 		for _, prompt := range list.Prompts {
-			if prompt.Name == r.Params.Name {
-				return true
+			if prompt.Name != r.Params.Name {
+				continue
 			}
+			for _, argument := range prompt.Arguments {
+				if _, given := r.Params.Arguments[argument.Name]; argument.Required && !given {
+					return true, true
+				}
+			}
+			return true, false
 		}
 		if list.NextCursor == "" {
-			return false
+			return false, false
 		}
 		cursor = list.NextCursor
 	}
-	return false
+	return false, false
+}
+
+// isInvalidParams is whether err is the SDK's invalid-params answer.
+func isInvalidParams(err error) bool {
+	var wire *jsonrpc.Error
+	return errors.As(err, &wire) && wire.Code == jsonrpc.CodeInvalidParams
 }
 
 // clientOf is the client named on the request's _meta, else in the session's

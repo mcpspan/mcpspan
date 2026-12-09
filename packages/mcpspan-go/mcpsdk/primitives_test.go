@@ -126,3 +126,42 @@ func TestTheServerVersionIsWhereItIsRead(t *testing.T) {
 		t.Fatalf("read %q from no server", got)
 	}
 }
+
+func TestAPromptGotWithoutAnArgumentItRequiresIsRecordedAsTheServerAnswered(t *testing.T) {
+	events := captureNamingParameters(t)
+
+	server := build()
+	prompt := &mcp.Prompt{Name: "plan_trip", Arguments: []*mcp.PromptArgument{{Name: "destination", Required: true}}}
+	server.AddPrompt(prompt, func(context.Context, *mcp.GetPromptRequest) (*mcp.GetPromptResult, error) {
+		return &mcp.GetPromptResult{Messages: []*mcp.PromptMessage{{Role: "user", Content: &mcp.TextContent{Text: "ok"}}}}, nil
+	})
+	Instrument(server)
+
+	ctx := context.Background()
+	clientTransport, serverTransport := mcp.NewInMemoryTransports()
+	session, err := server.Connect(ctx, serverTransport, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer session.Close()
+	client, err := mcp.NewClient(&mcp.Implementation{Name: "cursor", Version: "1.0.0"}, nil).Connect(ctx, clientTransport, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer client.Close()
+
+	// From 1.9.0 the MCP SDK refuses it; before, the prompt's handler decides.
+	_, err = client.GetPrompt(ctx, &mcp.GetPromptParams{Name: "plan_trip"})
+
+	recorded := events()
+	if len(recorded) != 1 {
+		t.Fatalf("recorded %d events", len(recorded))
+	}
+	want := core.SourceArguments
+	if err == nil {
+		want = ""
+	}
+	if event := recorded[0]; event.ErrorSource != want || event.ErrorMessage != "" {
+		t.Errorf("refused %v, recorded %+v", err != nil, event)
+	}
+}

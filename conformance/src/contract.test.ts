@@ -294,9 +294,10 @@ describe('3.5 Resources and prompts', () => {
 
   it('records a prompt got without an argument it requires as the server answered it', async () => {
     // Most MCP SDKs refuse it before the prompt's function runs, and that is
-    // refused arguments. Some (the official Go SDK) leave required arguments
-    // to the prompt's own handler; then there was no refusal, and recording
-    // one would be recording something the client never saw.
+    // refused arguments. Some (the official Go SDK before 1.9.0) leave
+    // required arguments to the prompt's own handler; then there was no
+    // refusal, and recording one would be recording something the client
+    // never saw.
     let refused = false;
     await act(await start(), (client) =>
       client.getPrompt({ name: 'plan_trip', arguments: {} }).catch((error: unknown) => {

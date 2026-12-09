@@ -94,7 +94,12 @@ func run(t *testing.T, s *server.MCPServer, clientName string, calls ...call) []
 		}
 		request := mcp.CallToolRequest{}
 		request.Params.Name = cl.name
+		// An object, as clients send: mcp-go's own client sends null for a nil
+		// map, which mcp-go refuses from 1.7.0 when it validates input.
 		request.Params.Arguments = cl.arguments
+		if cl.arguments == nil {
+			request.Params.Arguments = map[string]any{}
+		}
 		result, _ := c.CallTool(ctx, request)
 		results = append(results, result)
 	}

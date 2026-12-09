@@ -3,9 +3,9 @@ module github.com/mcpspan/mcpspan/conformance/adapters/go-mcpsdk
 go 1.25.0
 
 require (
-	github.com/mcpspan/mcpspan/packages/mcpspan-go v0.8.2
-	github.com/mcpspan/mcpspan/packages/mcpspan-go/mcpsdk v0.8.2
-	github.com/modelcontextprotocol/go-sdk v1.8.0
+	github.com/mcpspan/mcpspan/packages/mcpspan-go v0.8.3
+	github.com/mcpspan/mcpspan/packages/mcpspan-go/mcpsdk v0.8.3
+	github.com/modelcontextprotocol/go-sdk v1.9.1
 )
 
 require (

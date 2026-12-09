@@ -19,7 +19,7 @@
 
   <ItemGroup>
     <!-- The MCP SDK it instruments, and nothing else. -->
-    <PackageReference Include="ModelContextProtocol" Version="2.4.0" />
+    <PackageReference Include="ModelContextProtocol" Version="2.4.1" />
   </ItemGroup>
 
   <ItemGroup>

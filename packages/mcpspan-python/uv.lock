@@ -168,8 +168,8 @@ name = "authlib"
 version = "1.9.10"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "cryptography" },
-    { name = "joserfc" },
+    { name = "cryptography", marker = "python_full_version < '3.11'" },
+    { name = "joserfc", marker = "python_full_version < '3.11'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/a9/7c/e1963d10d1d7203ca913a20e377893ec27489db27f5115f25ff50ef7b5bd/authlib-1.9.10.tar.gz", hash = "sha256:f7453c4a3f5975f94cc55223c4d48ff9c7d8d3b4e3d727ed2549edaeb9b85d50", size = 184323, upload-time = "2026-11-20T09:31:59.097Z" }
 wheels = [
@@ -634,7 +634,7 @@ wheels = [
 
 [[package]]
 name = "fastmcp"
-version = "4.2.4"
+version = "4.2.8"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
     "python_full_version >= '3.15' and extra != 'group-7-mcpspan-mcp1' and extra == 'group-7-mcpspan-mcp2'",
@@ -648,11 +648,11 @@ resolution-markers = [
     "(python_full_version >= '3.11' and python_full_version < '3.14' and sys_platform != 'emscripten' and extra != 'group-7-mcpspan-mcp1' and extra != 'group-7-mcpspan-mcp2') or (python_full_version == '3.11.*' and sys_platform == 'emscripten' and extra != 'group-7-mcpspan-mcp1' and extra != 'group-7-mcpspan-mcp2')",
 ]
 dependencies = [
-    { name = "fastmcp-slim", version = "4.2.4", source = { registry = "https://pypi.org/simple" }, extra = ["client", "server"], marker = "(python_full_version >= '3.11' and extra == 'group-7-mcpspan-fastmcp') or (python_full_version >= '3.11' and extra != 'group-7-mcpspan-mcp1') or (extra == 'group-7-mcpspan-fastmcp' and extra == 'group-7-mcpspan-mcp1') or (extra == 'group-7-mcpspan-mcp1' and extra == 'group-7-mcpspan-mcp2')" },
+    { name = "fastmcp-slim", version = "4.2.8", source = { registry = "https://pypi.org/simple" }, extra = ["client", "server"], marker = "(python_full_version >= '3.11' and extra == 'group-7-mcpspan-fastmcp') or (python_full_version >= '3.11' and extra != 'group-7-mcpspan-mcp1') or (extra == 'group-7-mcpspan-fastmcp' and extra == 'group-7-mcpspan-mcp1') or (extra == 'group-7-mcpspan-mcp1' and extra == 'group-7-mcpspan-mcp2')" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/af/1d/dde86c523e3242e7d143e75478dc1604046da57665cf615f58d197e529f2/fastmcp-4.2.4.tar.gz", hash = "sha256:9039b0eb7cde12353ae60396015e9bf8bedd278ed7b6196ee4a8eb4b63d84b06", size = 41568706, upload-time = "2026-11-21T05:29:57.495Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/b4/fa/32c875153a6e98b144efe7238ffbb0988e2b8936d317bd3ecd05e81ae4ca/fastmcp-4.2.8.tar.gz", hash = "sha256:57a1081526636d97e67a66559b5627ec99297b8564db679fff932e33ee043f41", size = 42064781, upload-time = "2026-12-09T17:40:51.725Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/ab/ee/c3b56ee38fbdcfc82976e3cbeaf9b9f70ac3ab03375532447386e4bb9066/fastmcp-4.2.4-py3-none-any.whl", hash = "sha256:fddc1fe906ad0c202862469ecc5b8bf69dbc81a1ea8141112399c72449527cd4", size = 8248, upload-time = "2026-11-21T05:29:54.96Z" },
+    { url = "https://files.pythonhosted.org/packages/dc/9e/d698a4e62c7a58117e0d3bb337f2776ace966aac90b788bc04a48dc3a2e7/fastmcp-4.2.8-py3-none-any.whl", hash = "sha256:bd156e02f373510cf77bd7c9e2b85db58b5dd762a4ed0a3433e2d02781eef2b8", size = 8263, upload-time = "2026-12-09T17:40:48.883Z" },
 ]
 
 [[package]]
@@ -714,7 +714,7 @@ server = [
 
 [[package]]
 name = "fastmcp-slim"
-version = "4.2.4"
+version = "4.2.8"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
     "python_full_version >= '3.15' and extra != 'group-7-mcpspan-mcp1' and extra == 'group-7-mcpspan-mcp2'",
@@ -736,14 +736,13 @@ dependencies = [
     { name = "rich", marker = "python_full_version >= '3.11'" },
     { name = "typing-extensions", marker = "python_full_version >= '3.11'" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/80/a6/bcea2e1e7ca3e60030e6f23170e5013feb9b6c6a9f541316b8596b4eeb8a/fastmcp_slim-4.2.4.tar.gz", hash = "sha256:2aa508dace0e5d9176fe116077cdbf22a18c62f97ddd1decf5625b9f4faf55df", size = 812850, upload-time = "2026-11-21T05:28:25.868Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/69/18/63eadf695e6bbdfb3343b0ba92c081e9dc6386868d73fe90fdc441b21dba/fastmcp_slim-4.2.8.tar.gz", hash = "sha256:11aa95ba7be67d9b1e4d3b455e63098405bed897a632133a46aff51399e3b8e6", size = 845220, upload-time = "2026-12-09T17:40:10.974Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/09/d0/186f85d2ab0c22c9a565faebfefa9d9294afbb114eee31e98b44d21725ae/fastmcp_slim-4.2.4-py3-none-any.whl", hash = "sha256:d8c4ecad3b7ad6cb4c0a26c0d05c66af74033753d39601bee5290a10cf102a24", size = 1000669, upload-time = "2026-11-21T05:28:24.188Z" },
+    { url = "https://files.pythonhosted.org/packages/fd/82/ca6fada3a6dec4fe2c97d24f090f49a5f91088d544c80131779f8abe2e22/fastmcp_slim-4.2.8-py3-none-any.whl", hash = "sha256:632d10e3c5e9436c9deff8704559e4e695a73f50b8d1b054db56e5de8dd27040", size = 1035770, upload-time = "2026-12-09T17:40:08.996Z" },
 ]
 
 [package.optional-dependencies]
 client = [
-    { name = "authlib", marker = "python_full_version >= '3.11'" },
     { name = "beartype", version = "0.23.0rc2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.15'" },
     { name = "exceptiongroup", marker = "python_full_version >= '3.11'" },
     { name = "httpx2", marker = "python_full_version >= '3.11'" },
@@ -753,7 +752,6 @@ client = [
     { name = "starlette", marker = "python_full_version >= '3.11'" },
 ]
 server = [
-    { name = "authlib", marker = "python_full_version >= '3.11'" },
     { name = "beartype", version = "0.23.0rc2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.15'" },
     { name = "certifi", marker = "python_full_version >= '3.11'" },
     { name = "cyclopts", version = "5.0.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
@@ -1194,7 +1192,7 @@ dev = [
 ]
 fastmcp = [
     { name = "fastmcp", version = "4.1.8", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version < '3.11' and extra == 'group-7-mcpspan-fastmcp') or (python_full_version < '3.11' and extra != 'group-7-mcpspan-mcp1') or (extra == 'group-7-mcpspan-fastmcp' and extra == 'group-7-mcpspan-mcp1') or (extra == 'group-7-mcpspan-mcp1' and extra == 'group-7-mcpspan-mcp2')" },
-    { name = "fastmcp", version = "4.2.4", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version >= '3.11' and extra == 'group-7-mcpspan-fastmcp') or (python_full_version >= '3.11' and extra != 'group-7-mcpspan-mcp1') or (extra == 'group-7-mcpspan-fastmcp' and extra == 'group-7-mcpspan-mcp1') or (extra == 'group-7-mcpspan-mcp1' and extra == 'group-7-mcpspan-mcp2')" },
+    { name = "fastmcp", version = "4.2.8", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version >= '3.11' and extra == 'group-7-mcpspan-fastmcp') or (python_full_version >= '3.11' and extra != 'group-7-mcpspan-mcp1') or (extra == 'group-7-mcpspan-fastmcp' and extra == 'group-7-mcpspan-mcp1') or (extra == 'group-7-mcpspan-mcp1' and extra == 'group-7-mcpspan-mcp2')" },
 ]
 mcp1 = [
     { name = "mcp", version = "1.30.0", source = { registry = "https://pypi.org/simple" } },

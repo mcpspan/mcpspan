@@ -729,9 +729,12 @@ said of mcp-go below holds for both.
 - **Resources and prompts** (3.5). The official Go SDK keeps its resources,
   templates and prompts private, so the middleware asks the server for its
   lists, through the same handler chain, and names the call from them (at
-  most 20 pages, so a vast catalogue costs a bounded lookup). It does not
-  check a prompt's required arguments, so there is no refusal to record
-  there: the handler decides. mcp-go lists its resources and prompts
+  most 20 pages, so a vast catalogue costs a bounded lookup). From 1.9.0 it
+  refuses a prompt get that lacks a required argument, with invalid params,
+  before the handler runs; a refusal for a prompt whose listing names a
+  required argument the request lacks is recorded as refused arguments.
+  Before 1.9.0 the handler decides, and its error is the prompt's
+  exception. mcp-go lists its resources and prompts
   publicly but not its templates, which are read, under the server's own
   lock and never written, from where it keeps them; if a version moves them,
   a templated read is named by its scheme, and a test fails first.
