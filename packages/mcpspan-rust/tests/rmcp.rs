@@ -128,13 +128,13 @@ async fn records_a_panic_and_lets_it_unwind() {
     let guard = mcpspan::configure(options(&ingest));
 
     let (connection, serving) = connect(mcpspan::instrument(Flights::new()), "cursor").await;
-    // rmcp answers nothing for a tool that panicked, as it does without mcpspan.
+    // As without mcpspan: rmcp answers a tool that panicked with an error from 3.17.1, and with nothing before.
     let answer = tokio::time::timeout(
         Duration::from_millis(500),
         connection.call_tool(CallToolRequestParams::new("panics")),
     )
     .await;
-    assert!(answer.is_err(), "the panic reached rmcp unchanged");
+    assert!(!matches!(answer, Ok(Ok(_))), "the panic reached rmcp unchanged");
     leave(connection, serving).await;
     drop(guard);
 

@@ -6,6 +6,10 @@ packages:
 # Patched releases of what Next.js pulls in, ahead of a Next.js release that
 # asks for them: sharp for CVE-2026-96889 (GHSA-wq5f-xc86-pv6w), source-map-js
 # for GHSA-68fv-2mgg-jv7q. Drop each once Next.js depends on a fixed version.
+# glob for node-pg-migrate, which pins ~14.0 and reads it only with useGlob, which
+# mcpspan never sets: 15.0.14 fixes GHSA-ph72-6qx5-m2gq and GHSA-w4g8-mp59-hhc3.
+# Drop once node-pg-migrate depends on glob 15.
 overrides:
   sharp: '>=0.35.5'
   source-map-js: '>=1.2.2'
+  node-pg-migrate>glob: '^15.0.14'
